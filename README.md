@@ -17,6 +17,7 @@ We needed identifiers that are:
 - **Seeded RNG** - same seed always produces the same slug
 - **Zero dependencies** - single file, works in Node.js and browsers
 - **Compact IDs** - each slug has a 9-character base32 ID
+- **Bidirectional lookup** - convert between slugs and IDs in either direction
 
 ## Installation
 
@@ -71,6 +72,25 @@ slugmaker(Date.now()).slug // Random based on timestamp
 |----------|---------|-------------|
 | `slug` | `"mowing-difficult-ottawa"` | Human-readable slug |
 | `id` | `"18302D31V"` | 9-char base32 identifier |
+
+### `fromId(id)`
+
+Converts a 9-character base32 ID back to its slug.
+
+```javascript
+const { fromId } = require('./slugmaker.min.js');
+fromId('18302D31V');  // "mowing-difficult-ottawa"
+```
+
+### `fromSlug(slug)`
+
+Converts a slug back to its 9-character base32 ID. Returns `null` if the slug is invalid or contains unknown words.
+
+```javascript
+const { fromSlug } = require('./slugmaker.min.js');
+fromSlug('mowing-difficult-ottawa');  // "18302D31V"
+fromSlug('invalid-slug');             // null
+```
 
 ## Collision Probability
 
