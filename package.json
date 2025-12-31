@@ -1,0 +1,17 @@
+{
+  "name": "ivyslugs",
+  "version": "1.0.0",
+  "description": "Minimal seeded slug generator - 119 billion unique verb-adjective-noun combinations",
+  "main": "slugmaker.min.js",
+  "scripts": {
+    "build": "node compile.js",
+    "test": "node -e \"console.log(require('./slugmaker.min.js')('test'))\""
+  },
+  "keywords": ["slug", "generator", "seeded", "random", "unique", "id"],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/ivyslugs"
+  }
+}
